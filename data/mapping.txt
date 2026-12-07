@@ -472,3 +472,6 @@ N270|William-De71/gladys-air-france-klm|P
 F56|William-De71/gladys-somfy-tahoma|P
 N814|prohand/gladys-programmetele|P
 1157|William-De71/gladys-grand-reims-mobilites|E
+N766|William-De71/gladys-stan-nancy|E
+N967|William-De71/gladys-kiceo-vannes|E
+N931|William-De71/gladys-vitalis-poitiers|E
