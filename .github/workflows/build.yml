@@ -75,8 +75,10 @@ jobs:
       - run: sleep 1740
       - name: Start the next run
         run: |
-          others=$(gh run list --repo "$REPO" --workflow build.yml --limit 20 --json databaseId,status \
-            --jq "[.[] | select(.databaseId != $RUN_ID and (.status | IN(\"queued\", \"in_progress\", \"waiting\", \"pending\", \"requested\")))] | length")
+          # A run created more than an hour ago and still not finished is a ghost (GitHub sometimes leaves a dispatched
+          # run queued with no job for days): counting it would stop the chain until the schedule picks it up.
+          others=$(gh run list --repo "$REPO" --workflow build.yml --limit 20 --json databaseId,status,createdAt \
+            --jq "[.[] | select(.databaseId != $RUN_ID and (.status | IN(\"queued\", \"in_progress\", \"waiting\", \"pending\", \"requested\")) and ((.createdAt | fromdateiso8601) > (now - 3600)))] | length")
           if [ "$others" -gt 0 ]; then
             echo "Another run is already queued or running: it keeps the chain going."
           else
